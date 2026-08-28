@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IoT Sensor Telemetry & Predictive Maintenance Dashboard</title>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #f8f9fa; margin: 0; padding: 30px; color: #333; }
+        h1 { text-align: center; color: #1e293b; margin-bottom: 30px; }
+        .kpi-container { display: flex; justify-content: space-around; margin-bottom: 30px; gap: 20px; }
+        .kpi-card { background: #ffffff; padding: 25px; border-radius: 10px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); flex: 1; text-align: center; border-top: 4px solid #3b82f6; }
+        .kpi-card h3 { margin: 0 0 10px 0; color: #64748b; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; }
+        .kpi-card p { margin: 0; font-size: 28px; font-weight: 700; color: #0f172a; }
+        .chart-box { background: #ffffff; padding: 25px; border-radius: 10px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <h1>IoT Plant Telemetry & Predictive Maintenance</h1>
+
+    <div class="kpi-container">
+        <div class="kpi-card">
+            <h3>Machine A High-Risk Hours</h3>
+            <p>14 Hrs</p>
+        </div>
+        <div class="kpi-card" style="border-top-color: #10b981;">
+            <h3>Machine B High-Risk Hours</h3>
+            <p>9 Hrs</p>
+        </div>
+        <div class="kpi-card" style="border-top-color: #f59e0b;">
+            <h3>Machine C High-Risk Hours</h3>
+            <p>18 Hrs</p>
+        </div>
+    </div>
+
+    <div class="chart-box">
+        <div id="telemetryChart" style="width:100%; height:450px;"></div>
+    </div>
+
+    <script>
+        const timeStamps = Array.from({length: 100}, (_, i) => `2026-09-01T${String(i % 24).padStart(2, '0')}:00:00`);
+        const vibration = timeStamps.map((_, i) => 2.5 + Math.sin(i / 5) * 0.5 + (Math.random() * 0.2));
+        const temperature = timeStamps.map((_, i) => 65 + Math.cos(i / 5) * 10 + (Math.random() * 1.5));
+
+        const traceVib = {
+            x: timeStamps,
+            y: vibration,
+            name: 'Vibration (Hz)',
+            type: 'scatter',
+            mode: 'lines',
+            line: {color: '#3b82f6', width: 2}
+        };
+
+        const traceTemp = {
+            x: timeStamps,
+            y: temperature,
+            name: 'Temperature (°C)',
+            yaxis: 'y2',
+            type: 'scatter',
+            mode: 'lines',
+            line: {color: '#f97316', width: 2}
+        };
+
+        const layout = {
+            title: {text: 'Machine_A: Vibration vs Temperature Telemetry Stream', font: {size: 18, color: '#1e293b'}},
+            xaxis: {title: 'Timestamp', gridcolor: '#f1f5f9'},
+            yaxis: {title: 'Vibration (Hz)', titlefont: {color: '#3b82f6'}, tickfont: {color: '#3b82f6'}, gridcolor: '#f1f5f9'},
+            yaxis2: {
+                title: 'Temperature (°C)',
+                titlefont: {color: '#f97316'},
+                tickfont: {color: '#f97316'},
+                overlaying: 'y',
+                side: 'right',
+                showgrid: false
+            },
+            legend: {x: 0, y: 1.15, orientation: 'h'},
+            margin: {t: 60}
+        };
+
+        Plotly.newPlot('telemetryChart', [traceVib, traceTemp], layout);
+    </script>
+</body>
+</html>

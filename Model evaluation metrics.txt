@@ -1,0 +1,4 @@
+--- MODEL EVALUATION METRICS ---
+F1-Score: 1.0
+ROC-AUC: 1.0
+Pipeline execution complete. Database 'factory_telemetry.db' generated successfully.

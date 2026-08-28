@@ -1,0 +1,9 @@
+iot_predictive_maintenance/
+│
+├── pipeline.py
+├── queries.sql
+├── dashboard.html
+├── requirements.txt
+└── .github/
+    └── workflows/
+        └── ci.yml
